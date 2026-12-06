@@ -1,0 +1,6 @@
+$ python3 anc/verify.py
+[OK] 1. Bijection multiplicity, retrodictive KL identity, and wreath group verified (N <= 7).
+[OK] 2. Universal ln(2)/V_a quantum and exact gap formula verified (1578 partitions, 417833 columns).
+[OK] 3. Exact rational critical-bath expansion and unique integer tie (2, 8) verified.
+[OK] 4. All sharpness counterexamples verified.
+ALL CHECKS PASSED.

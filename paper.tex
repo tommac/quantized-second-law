@@ -1,0 +1,612 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Sobs}{S_{\mathrm{obs}}}
+\newcommand{\Sfine}{S_{\mathrm{fine}}}
+\newcommand{\SBoltz}{\overline{S_{\mathrm{Boltz}}}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Autvol}{\operatorname{Aut}_{\mathrm{vol}}}
+\newcommand{\code}[1]{{\ttfamily\let\codeus\_\def\_{\codeus\allowbreak}#1}}
+
+\title[Quantized entropy production under reversible bijections]{Quantized entropy production and a sharp coherent-to-transposition phase transition under reversible microscopic bijections}
+\author{Tom Maciejewski}
+\address{Independent researcher, New Jersey, USA}
+\email{tommaciejewski4@gmail.com}
+\subjclass[2020]{82B03, 82C03, 94A17, 15B51, 05A05}
+\keywords{second law of thermodynamics, observational entropy, Boltzmann entropy, reversible
+bijection, quantized entropy gap, integer transportation matrix, phase transition}
+
+\begin{document}
+
+\begin{abstract}
+In continuous doubly-stochastic Markov and unitary models of coarse-grained thermodynamics,
+positive entropy production can be arbitrarily small ($\inf_{\Delta S>0}\Delta S=0$). In an
+exact finite isolated classical system $\Omega=\bigsqcup_{i=1}^m\Omega_i$ of
+$N=\sum_{i=1}^m V_i$ microstates evolving under an invertible deterministic bijection
+$\pi\in\operatorname{Sym}(\Omega)$---a discrete Liouville dynamics that strictly preserves
+fine-grained Gibbs--Shannon entropy---microstate indivisibility forces the intersection counts
+$n_{ij}=|\pi(\Omega_j)\cap\Omega_i|$ to be nonnegative integers. Without invoking molecular
+chaos or external reservoirs, we prove four exact results for Boltzmann--observational
+macrostate entropy $S_{\mathrm{obs}}(p)=k_B\sum_i p_i\ln(V_i/p_i)$: (1) an exact Bayesian
+retrodictive Kullback--Leibler decomposition together with the bijection multiplicity formula
+$\mathcal{N}(n)=(\prod_i (V_i!)^2)/\prod_{i,j} n_{ij}!$ and the wreath-product characterization
+of universally reversible dynamics; (2) a universal Landauer-type quantum
+$\Delta S_{\mathrm{obs}}(\pi;e_a)\ge (k_B\ln 2)/V_a$ for every nonzero transition out of any
+macrostate $\Omega_a$, achieved if and only if $\pi(\Omega_a)$ fills whole macrostates of sum
+$V_a-1$ plus one microstate in a binary cell ($V_{i_*}=2$); (3) for every minimal-volume
+macrostate ($2\le V_a=\min_i V_i$), the exact minimum positive jump
+$k_B\min\{\ln(V_+/V_a),\,V_a^{-1}[(V_a-1)\ln(V_a/(V_a-1))+\ln V_{\min,\ne a}]\}$, revealing a
+transition at $V_{\min}^*(V_a)=\frac{V_a^2}{V_a-1}V_a^{1/(V_a-1)}=V_a+\ln V_a+1+o(1)$ from
+coherent wholesale injection to single-microstate transposition; and (4) by coprimality
+$\gcd(V_a,V_a-1)=1$, uniqueness of $(V_a,V_{\min})=(2,8)$ as the sole integer coexistence point
+in $\mathbb{Z}_{\ge 2}\times\mathbb{Z}_{>V_a}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Any rigorous formulation of the Second Law of Thermodynamics ($\Delta S_{\mathrm{isolated}}\ge 0$)
+must confront Liouville's theorem: in a closed system whose microscopic evolution over a time
+step is a volume-preserving bijection $\pi:\Omega\to\Omega$ (or a unitary operator $U$ on
+Hilbert space), the fine-grained Gibbs--Shannon entropy is strictly constant in time. Standard
+routes bypass microscopic reversibility via approximations or open-system limits: Boltzmann's
+molecular-chaos ansatz, Markov master equations with continuous doubly stochastic matrices $T$
+satisfying $H(Tp)\ge H(p)$~\cite{CoverThomas}, fluctuation theorems paired with Jensen's
+inequality~\cite{EspositoVdB}, Lindblad channels, or axiomatic orderings of equilibrium states
+by adiabatic accessibility~\cite{LiebYngvason}.
+
+The exact bridge between reversible microdynamics and macroscopic entropy increase in a closed
+system is coarse-graining across a fixed observational partition
+$\Omega=\bigsqcup_{i=1}^m\Omega_i$, going back to Boltzmann, Gibbs, von Neumann, and
+Jaynes~\cite{Jaynes} and developed systematically in the modern theory of \emph{observational
+entropy} by \v{S}afr\'anek, Deutsch, and Aguirre~\cite{Safranek19,Safranek21}, Buscemi,
+Schindler, and \v{S}afr\'anek~\cite{Buscemi23}, Strasberg and Esposito~\cite{StrasbergEsposito},
+and Goldstein, Lebowitz, Tumulka, and Zangh\`i~\cite{GLTZ}. In all continuous-state or
+continuous-parameter unitary/Markov treatments, however, positive entropy production is
+\emph{gapless}: a continuous one-parameter family $U_\theta=e^{-i\theta H}$ or
+$T_\epsilon=(1-\epsilon)I+\epsilon P$ produces $\Delta\Sobs=O(\theta^2)$ or $O(\epsilon\ln(1/\epsilon))\to 0^+$,
+so $\inf_{\Delta S>0}\Delta S=0$.
+
+In an exact finite isolated classical system $\Omega=\bigsqcup_{i=1}^m\Omega_i$ of cardinality
+$N=|\Omega|=\sum_{i=1}^m V_i$ ($V_i:=|\Omega_i|\in\mathbb{Z}_{\ge 1}$) evolving under an
+invertible deterministic permutation $\pi\in\Sym(\Omega)$, something fundamentally new happens.
+Microstates are indivisible: the overlap counts $n_{ij}:=|\pi(\Omega_j)\cap\Omega_i|$ cannot
+vary continuously, but are constrained to the finite lattice of nonnegative integer
+transportation matrices~\cite{Brualdi} with row and column margins $(V_1,\dots,V_m)$.
+Consequently, nonzero entropy production under reversible deterministic bijections is
+\emph{strictly quantized}. What is the universal quantum of positive entropy production, what
+is the exact partition-dependent minimum for a system prepared in a low-entropy macrostate, and
+which microscopic permutations achieve minimal dissipation?
+
+In this paper we solve these questions completely by pure pen-and-paper combinatorics and
+convex/concave analysis, without invoking molecular chaos, Markovianity, or external heat baths.
+Table~\ref{tab:reversibility} summarizes how microscopic reversibility is preserved throughout.
+
+\begin{table}[ht]
+\centering
+\caption{Microscopic reversibility and non-circularity ledger.}\label{tab:reversibility}
+\begin{tabular}{@{}p{0.27\textwidth}p{0.28\textwidth}p{0.40\textwidth}@{}}
+\toprule
+Feature & Treatment here & Consequence \\
+\midrule
+Microscopic law $\pi:\Omega\to\Omega$ & Bijection in $\Sym(\Omega)$ & $\Sfine(\pi_*\rho_0)=\Sfine(\rho_0)$ identically \\
+Molecular chaos / Markov & Never assumed & Single exact deterministic step \\
+Initial state $\rho_p(\omega)=p_j/V_j$ & Microcanonical on each $\Omega_j$ & $\Sfine(\rho_p)=\Sobs(p)$; no intra-cell bias \\
+Loschmidt inverse $\pi^{-1}$ & Bijection in $\Sym(\Omega)$ & Lowers $\Sobs$ on $\pi_*\rho_p$; raises on $\rho_{p'}$ \\
+Microstate indivisibility & $n_{ij}\in\mathbb{Z}_{\ge 0}$ & Positive gap $\Delta\Sobs\ge(k_B\ln 2)/V_a$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Definitions and main results}
+Let $\Omega$ be a finite set of cardinality $N=|\Omega|\ge 2$, partitioned into $m\ge 2$
+disjoint nonempty macrostates $\mathcal{P}=\{\Omega_1,\dots,\Omega_m\}$ with integer volumes
+$V_i:=|\Omega_i|\ge 1$ ($\sum_{i=1}^m V_i=N$). Fix Boltzmann's constant $k_B>0$, and let
+$\Delta_m:=\{p=(p_1,\dots,p_m)\in\mathbb{R}_{\ge 0}^m:\sum_{i=1}^m p_i=1\}$ denote the
+macrostate probability simplex. To each $p\in\Delta_m$ we associate the coarse-grained
+microcanonical ensemble $\rho_p:\Omega\to[0,1]$ defined by $\rho_p(\omega):=p_j/V_j$ for
+$\omega\in\Omega_j$. Its fine-grained Gibbs--Shannon entropy~\cite{Shannon}
+$\Sfine(\rho):=-k_B\sum_{\omega:\,\rho(\omega)>0}\rho(\omega)\ln\rho(\omega)$ coincides with the
+Boltzmann--observational macrostate entropy
+\begin{equation}\label{eq:Sobs-def}
+  \Sobs(p):=k_B\sum_{i:\,p_i>0}p_i\ln\frac{V_i}{p_i}
+  =\underbrace{k_B\sum_{i=1}^m p_i\ln V_i}_{\SBoltz(p)}
+   +k_B H(p),\qquad H(p):=-\sum_{i:\,p_i>0}p_i\ln p_i.
+\end{equation}
+Under any bijection $\pi\in\Sym(\Omega)$, the pushforward ensemble
+$(\pi_*\rho_p)(\omega):=\rho_p(\pi^{-1}(\omega))$ induces the evolved macrostate distribution
+\begin{equation}\label{eq:p-prime}
+  p'_i:=\sum_{\omega\in\Omega_i}(\pi_*\rho_p)(\omega)
+  =\sum_{j=1}^m\frac{n_{ij}}{V_j}\,p_j,\qquad
+  n_{ij}:=|\pi(\Omega_j)\cap\Omega_i|\in\mathbb{Z}_{\ge 0},
+\end{equation}
+and macrostate entropy production $\Delta\Sobs(\pi;p):=\Sobs(p')-\Sobs(p)$. Preparation in a
+single definite macrostate $\Omega_a$ corresponds to the basis vector $e_a\in\Delta_m$, for
+which $\Sobs(e_a)=k_B\ln V_a$.
+
+\begin{theorem}[Retrodictive decomposition, bijection multiplicity, and reversibility group]\label{thm:identity}
+Let $\Omega=\bigsqcup_{i=1}^m\Omega_i$ have cell volumes $(V_1,\dots,V_m)$.
+\begin{enumerate}
+\item \emph{(Integer margin characterization and exact multiplicity.)} A matrix
+$n=(n_{ij})\in\mathbb{Z}_{\ge 0}^{m\times m}$ arises as $n_{ij}=|\pi(\Omega_j)\cap\Omega_i|$ for
+some $\pi\in\Sym(\Omega)$ if and only if $\sum_{i=1}^m n_{ij}=V_j$ for all $j$ and
+$\sum_{j=1}^m n_{ij}=V_i$ for all $i$. Every such matrix is realized by exactly
+\begin{equation}\label{eq:multiplicity}
+  \mathcal{N}(n)=\frac{\prod_{i=1}^m(V_i!)^2}{\prod_{i,j=1}^m n_{ij}!}
+\end{equation}
+distinct bijections $\pi\in\Sym(\Omega)$.
+\item \emph{(Exact Bayesian retrodictive identity.)} For every $p\in\Delta_m$ and every
+$\pi\in\Sym(\Omega)$,
+\begin{equation}\label{eq:retro-kl}
+  \Delta\Sobs(\pi;p)
+  =\Delta\SBoltz(\pi;p)+k_B\bigl(H(p')-H(p)\bigr)
+  =k_B\sum_{i:\,p'_i>0}p'_i\,\DKL\bigl(q^{(i)}\,\big\|\,u^{(i)}\bigr)\ge 0,
+\end{equation}
+where on each target cell $\Omega_i$ with $p'_i>0$, $u^{(i)}_j:=n_{ij}/V_i$ is the geometric
+preimage volume fraction, $q^{(i)}_j:=n_{ij}(p_j/V_j)/p'_i$ is the Bayesian posterior over
+initial macrostates, and $\DKL(q^{(i)}\|u^{(i)}):=\sum_{j:\,q^{(i)}_j>0}q^{(i)}_j\ln(q^{(i)}_j/u^{(i)}_j)$.
+\item \emph{(Zero-production rigidity.)} $\Delta\Sobs(\pi;p)=0$ if and only if $p_j/V_j=p_k/V_k$
+whenever $n_{ij}>0$ and $n_{ik}>0$ for some $i$. In particular:
+\begin{itemize}
+\item[(a)] $\Delta\Sobs(\pi;e_a)=0$ if and only if $n_{ia}\in\{0,V_i\}$ for every $i$, i.e.,
+$\pi(\Omega_a)=\bigsqcup_{i\in I}\Omega_i$ is an exact union of whole macrostates (requiring
+the subset-sum resonance $\sum_{i\in I}V_i=V_a$);
+\item[(b)] $\Delta\Sobs(\pi;p)=0$ for \emph{all} $p\in\Delta_m$ if and only if there exists a
+volume-preserving cell permutation $\sigma\in\Autvol(\mathcal{P}):=\{\tau\in S_m:V_{\tau(j)}=V_j\ \forall j\}$
+such that $\pi(\Omega_j)=\Omega_{\sigma(j)}$ for all $j$, i.e.,
+$\pi\in\bigl(\prod_{i=1}^m\Sym(\Omega_i)\bigr)\rtimes\Autvol(\mathcal{P})$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal Landauer-type quantum of entropy production]\label{thm:universal}
+For every partition $\Omega=\bigsqcup_{i=1}^m\Omega_i$, every initial macrostate $\Omega_a$ of
+volume $V_a\ge 1$, and every reversible bijection $\pi\in\Sym(\Omega)$,
+\begin{equation}\label{eq:universal-gap}
+  \Delta\Sobs(\pi;e_a)=0
+  \qquad\text{or}\qquad
+  \Delta\Sobs(\pi;e_a)\ge\frac{k_B\ln 2}{V_a}.
+\end{equation}
+Equality $\Delta\Sobs(\pi;e_a)=(k_B\ln 2)/V_a$ holds if and only if there is a unique index
+$i_*\in\{1,\dots,m\}$ with $0<n_{i_* a}<V_{i_*}$, and that cell satisfies $V_{i_*}=2$ and
+$n_{i_* a}=1$ (while $n_{ia}\in\{0,V_i\}$ for all $i\ne i_*$, so $\pi(\Omega_a)\setminus\Omega_{i_*}$
+is an exact union of whole macrostates of total volume $V_a-1$). For every $V_a\ge 1$, equality
+is attained on cell volumes $(V_a,V_a-1,2)$ (or $(1,2)$ when $V_a=1$).
+\end{theorem}
+
+Notice how~\eqref{eq:universal-gap} connects directly to Landauer's principle~\cite{Landauer}:
+the extensive total entropy defect $V_a\,\Delta\Sobs(\pi;e_a)=k_B\sum_{i:\,n_{ia}>0}n_{ia}\ln(V_i/n_{ia})$
+summed over the $V_a$ microstates of $\Omega_a$ has exact minimum $k_B\ln 2$, created by
+injecting a single microstate into a binary cell of ambiguity $V_{i_*}=2$. When $\Omega_a$ is a
+lowest-entropy (minimal-volume) macrostate, however, no proper subset of outside cells can sum
+to $V_a-1$, and the true minimum gap jumps sharply upward and undergoes a structural phase
+transition.
+
+\begin{theorem}[Exact minimum gap and coherent-to-transposition phase transition]\label{thm:phase}
+Suppose $\Omega_a$ has minimal volume among all macrostates: $V_a=\min_{1\le i\le m}V_i$. Put
+$V_{\min,\ne a}:=\min_{i\ne a}V_i\ge V_a$ and
+$V_+:=\min(\{V_i:V_i>V_a\}\cup\{+\infty\})$ (with the convention $\ln(+\infty/V_a):=+\infty$).
+\begin{enumerate}
+\item If $V_a=1$, then $\Delta\Sobs(\pi;e_a)>0$ occurs for some $\pi\in\Sym(\Omega)$ if and only
+if $V_+<\infty$, in which case $\min_{\pi:\,\Delta\Sobs(\pi;e_a)>0}\Delta\Sobs(\pi;e_a)=k_B\ln V_+$.
+\item If $V_a\ge 2$, then $\Delta\Sobs(\pi;e_a)>0$ is always achievable, and its exact minimum
+over $\Sym(\Omega)$ is
+\begin{equation}\label{eq:exact-min}
+  \min_{\substack{\pi\in\Sym(\Omega)\\ \Delta\Sobs(\pi;e_a)>0}}\Delta\Sobs(\pi;e_a)
+  =k_B\min\left\{
+    \underbrace{\ln\frac{V_+}{V_a}}_{\Delta S_{\mathrm{coh}}},\ 
+    \underbrace{\frac{1}{V_a}\left[(V_a-1)\ln\frac{V_a}{V_a-1}+\ln V_{\min,\ne a}\right]}_{\Delta S_{\mathrm{trans}}}
+  \right\},
+\end{equation}
+where $\Delta S_{\mathrm{coh}}$ is realized by injecting all of $\Omega_a$ coherently into a
+single cell of volume $V_+$ ($H(p')=0$, pure Boltzmann volume growth) and $\Delta S_{\mathrm{trans}}$
+is realized by a single transposition $\pi=(\omega_1\ \omega_2)$ exchanging one microstate
+$\omega_1\in\Omega_a$ with one microstate $\omega_2$ in a cell of volume $V_{\min,\ne a}$.
+\item \emph{(Critical bath size and arithmetic uniqueness of coexistence.)} Suppose
+$2\le V_a<V_{\min,\ne a}=V_+=:V_{\min}$, and define the critical bath volume
+\begin{equation}\label{eq:Vstar}
+  V_{\min}^*(V_a):=\frac{V_a^2}{V_a-1}\,V_a^{\frac{1}{V_a-1}}
+  =V_a+\ln V_a+1+\frac{(\ln V_a)^2+4\ln V_a+2}{2V_a}+O\!\left(\frac{\ln^3 V_a}{V_a^2}\right).
+\end{equation}
+Then $\Delta S_{\mathrm{coh}}<\Delta S_{\mathrm{trans}}$ for $V_a<V_{\min}<V_{\min}^*(V_a)$,
+$\Delta S_{\mathrm{trans}}<\Delta S_{\mathrm{coh}}$ for $V_{\min}>V_{\min}^*(V_a)$, and across
+all integer pairs $(V_a,V_{\min})\in\mathbb{Z}_{\ge 2}\times\mathbb{Z}_{>V_a}$, exact
+coexistence $\Delta S_{\mathrm{coh}}=\Delta S_{\mathrm{trans}}$ occurs \emph{uniquely} at
+$(V_a,V_{\min})=(2,8)$, where both mechanisms yield $\Delta S_{\min}=2k_B\ln 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Sharpness counterexamples]\label{prop:counterexamples}
+\begin{enumerate}
+\item \emph{(Continuous Markov relaxation.)} On $m=2$ and $V=(2,2)$, the real matrices
+$T_\epsilon=\bigl(\begin{smallmatrix}1-\epsilon&\epsilon\\ \epsilon&1-\epsilon\end{smallmatrix}\bigr)$
+($0<\epsilon<1$) satisfy $T_\epsilon V=V$, yet
+$\Delta\Sobs(T_\epsilon;e_1)=k_B h_2(\epsilon)\to 0^+$ as $\epsilon\to 0^+$, where
+$h_2(\epsilon):=-\epsilon\ln\epsilon-(1-\epsilon)\ln(1-\epsilon)$.
+\item \emph{(Non-microcanonical preparation.)} For any $\pi\in\Sym(\Omega)$ with
+$\Delta\Sobs(\pi;e_a)>0$, the correlated state $\tilde{\rho}_0:=\pi_*\rho_{e_a}$ is mapped by
+$\pi^{-1}\in\Sym(\Omega)$ to $\rho_{e_a}$, changing macrostate entropy by
+$-\Delta\Sobs(\pi;e_a)<0$.
+\item \emph{(Dropping $H(p')$ in~\eqref{eq:Sobs-def}.)} On $N=8$, $V=(4,2,2)$, $a=1$, a
+bijection mapping $2$ elements of $\Omega_1$ onto $\Omega_2$ and $2$ onto $\Omega_3$ satisfies
+$\Delta\SBoltz=-k_B\ln 2<0$, compensated exactly by branching entropy $k_B\Delta H=+k_B\ln 2$
+so $\Delta\Sobs=0$.
+\item \emph{(Dropping $V_a=\min_i V_i$ in Theorem~\ref{thm:phase}.)} On $V=(10,9,2)$, $a=1$
+($V_1=10>V_2=9$), mapping $9$ microstates of $\Omega_1$ onto $\Omega_2$ and $1$ into $\Omega_3$
+attains the universal bound $(k_B\ln 2)/10$, strictly below the transposition value
+$\frac{k_B}{10}(9\ln\frac{10}{9}+\ln 2)$.
+\end{enumerate}
+\end{proposition}
+
+\section{Combinatorics of Reversible Transitions and the Retrodictive Identity}\label{sec:identity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:identity}]
+(1) If $n_{ij}=|\pi(\Omega_j)\cap\Omega_i|$ for $\pi\in\Sym(\Omega)$, then
+$\bigsqcup_{i=1}^m(\pi(\Omega_j)\cap\Omega_i)=\pi(\Omega_j)$ gives $\sum_{i=1}^m n_{ij}=|\pi(\Omega_j)|=V_j$,
+and $\bigsqcup_{j=1}^m(\pi(\Omega_j)\cap\Omega_i)=\Omega_i$ gives $\sum_{j=1}^m n_{ij}=V_i$.
+Conversely, fix any $n=(n_{ij})\in\mathbb{Z}_{\ge 0}^{m\times m}$ satisfying both margin
+identities. Every bijection $\pi\in\Sym(\Omega)$ with $|\pi(\Omega_j)\cap\Omega_i|=n_{ij}$
+($\forall i,j$) determines, and is uniquely determined by, three independent choices:
+\begin{itemize}
+\item[(i)] for each $j\in\{1,\dots,m\}$, an ordered partition $\Omega_j=A_{1j}\sqcup\dots\sqcup A_{mj}$
+with $|A_{ij}|=n_{ij}$ (namely $A_{ij}=\Omega_j\cap\pi^{-1}(\Omega_i)$), in
+$\prod_{j=1}^m\bigl(V_j!/\prod_{i=1}^m n_{ij}!\bigr)$ ways;
+\item[(ii)] for each $i\in\{1,\dots,m\}$, an ordered partition $\Omega_i=B_{i1}\sqcup\dots\sqcup B_{im}$
+with $|B_{ij}|=n_{ij}$ (namely $B_{ij}=\Omega_i\cap\pi(\Omega_j)$), in
+$\prod_{i=1}^m\bigl(V_i!/\prod_{j=1}^m n_{ij}!\bigr)$ ways;
+\item[(iii)] for each pair $(i,j)$, a bijection $\pi|_{A_{ij}}:A_{ij}\to B_{ij}$, in
+$\prod_{i,j=1}^m n_{ij}!$ ways.
+\end{itemize}
+Multiplying the three counts cancels one factor of $\prod_{i,j}n_{ij}!$ and yields~\eqref{eq:multiplicity}.
+Since $0!=1$, $\mathcal{N}(n)\ge 1$, establishing existence as well.
+
+(2) Because $\pi:\Omega\to\Omega$ is a bijection and $(\pi_*\rho_p)(\omega)=p_j/V_j$ on each of
+the $n_{ij}$ microstates in $\Omega_i\cap\pi(\Omega_j)$, discrete Liouville invariance gives
+\[
+  \Sobs(p)=\Sfine(\rho_p)=\Sfine(\pi_*\rho_p)
+  =-k_B\sum_{i,j:\,n_{ij}>0}n_{ij}\frac{p_j}{V_j}\ln\frac{p_j}{V_j}.
+\]
+Using $\sum_{j=1}^m n_{ij}(p_j/V_j)=p'_i$ (and noting $p'_i=0\implies n_{ij}p_j=0$ for all $j$),
+we write $\Sobs(p')=-k_B\sum_{i:\,p'_i>0}\bigl(\sum_{j:\,n_{ij}>0}n_{ij}(p_j/V_j)\bigr)\ln(p'_i/V_i)$.
+Subtracting the two expressions term by term gives
+\[
+  \Delta\Sobs(\pi;p)
+  =k_B\sum_{i:\,p'_i>0}\sum_{j:\,n_{ij}>0}n_{ij}\frac{p_j}{V_j}\ln\frac{p_j/V_j}{p'_i/V_i}
+  =k_B\sum_{i:\,p'_i>0}p'_i\sum_{j:\,q^{(i)}_j>0}q^{(i)}_j\ln\frac{q^{(i)}_j}{u^{(i)}_j},
+\]
+since $q^{(i)}_j/u^{(i)}_j=[n_{ij}(p_j/V_j)/p'_i]/(n_{ij}/V_i)=(p_j/V_j)/(p'_i/V_i)$ whenever
+$q^{(i)}_j>0$. On each cell $i$ with $p'_i>0$, $\sum_{j=1}^m u^{(i)}_j=\sum_{j=1}^m n_{ij}/V_i=1$,
+$\sum_{j=1}^m q^{(i)}_j=1$, and $q^{(i)}_j>0\implies n_{ij}>0\implies u^{(i)}_j>0$. Applying the
+elementary inequality $\ln x\le x-1$ ($x>0$, strict for $x\ne 1$) to $x=u^{(i)}_j/q^{(i)}_j$
+yields
+\begin{equation}\label{eq:kl-pos}
+  \DKL\bigl(q^{(i)}\,\big\|\,u^{(i)}\bigr)
+  =-\sum_{j:\,q^{(i)}_j>0}q^{(i)}_j\ln\frac{u^{(i)}_j}{q^{(i)}_j}
+  \ge -\sum_{j:\,q^{(i)}_j>0}q^{(i)}_j\left(\frac{u^{(i)}_j}{q^{(i)}_j}-1\right)
+  =1-\sum_{j:\,q^{(i)}_j>0}u^{(i)}_j\ge 0,
+\end{equation}
+which establishes~\eqref{eq:retro-kl}.
+
+(3) By~\eqref{eq:kl-pos}, $\Delta\Sobs(\pi;p)=0$ holds if and only if for every $i$ with
+$p'_i>0$, both $\sum_{j:\,q^{(i)}_j>0}u^{(i)}_j=1$ (meaning $n_{ij}>0\implies q^{(i)}_j>0\iff p_j>0$)
+and $u^{(i)}_j/q^{(i)}_j=1$ for all $j$ with $q^{(i)}_j>0$; together these say precisely that
+for every $i$ with $p'_i>0$, $p_j/V_j=p'_i/V_i$ for all $j$ satisfying $n_{ij}>0$. Equivalently
+(since if $p'_i=0$ then $p_j/V_j=0$ for all $j$ with $n_{ij}>0$), $p_j/V_j=p_k/V_k$ whenever
+$n_{ij}>0$ and $n_{ik}>0$.
+
+For $p=e_a$, $p_a/V_a=1/V_a>0$ and $p_j/V_j=0$ ($j\ne a$), so no row $i$ can have both
+$n_{ia}>0$ and $n_{ij}>0$ ($j\ne a$). Since $\sum_{j=1}^m n_{ij}=V_i$, $n_{ia}>0$ forces
+$n_{ia}=V_i$, i.e., $n_{ia}\in\{0,V_i\}$ for every $i$, proving (3a).
+
+If $\Delta\Sobs(\pi;p)=0$ for all $p\in\Delta_m$, evaluate at the strictly positive vector
+$p_j:=Z^{-1}V_j 2^j$ ($Z=\sum_{k=1}^m V_k 2^k$), whose densities $p_j/V_j=Z^{-1}2^j$ are
+pairwise distinct. Then each row $i$ has at most one $j$ with $n_{ij}>0$; since
+$\sum_j n_{ij}=V_i\ge 1$, each row $i$ has a unique column $\tau(i)$ with $n_{i,\tau(i)}=V_i$.
+Because $\sum_i n_{ij}=V_j\ge 1$, $\tau:\{1,\dots,m\}\to\{1,\dots,m\}$ is surjective and hence a
+bijection; its inverse $\sigma:=\tau^{-1}\in S_m$ satisfies $V_{\sigma(j)}=n_{\sigma(j),j}=V_j$
+and $\pi(\Omega_j)=\Omega_{\sigma(j)}$ for every $j$. The converse is immediate since
+$p'_{\sigma(j)}=p_j$ and $V_{\sigma(j)}=V_j$ preserve~\eqref{eq:Sobs-def} term by term.
+\end{proof}
+
+\section{The Universal \texorpdfstring{$(k_B\ln 2)/V_a$}{(k\_B ln 2)/V\_a} Quantum}\label{sec:universal}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal}]
+Setting $p=e_a$ in~\eqref{eq:p-prime} gives $p'_i=n_{ia}/V_a$, so
+\begin{equation}\label{eq:dS-ea}
+  \Delta\Sobs(\pi;e_a)
+  =k_B\sum_{i:\,n_{ia}>0}\frac{n_{ia}}{V_a}\ln\frac{V_i}{n_{ia}/V_a}-k_B\ln V_a
+  =\frac{k_B}{V_a}\sum_{i:\,n_{ia}>0}n_{ia}\ln\frac{V_i}{n_{ia}}.
+\end{equation}
+Each term has $1\le n_{ia}\le V_i$, hence $n_{ia}\ln(V_i/n_{ia})\ge 0$, vanishing if and only if
+$n_{ia}=V_i$. Assume $\Delta\Sobs(\pi;e_a)>0$. Then at least one index $i_*\in\{1,\dots,m\}$
+satisfies $1\le n_{i_* a}\le V_{i_*}-1$, which requires $V_{i_*}\ge 2$.
+
+Fix any integer $V\ge 2$ and consider $f_V(x):=x\ln(V/x)$ on $[1,V-1]$. Because
+$f_V''(x)=-1/x<0$, $f_V$ is strictly concave on $[1,V-1]$, so for every integer
+$n\in\{1,\dots,V-1\}$,
+\[
+  f_V(n)\ge\min\bigl(f_V(1),\,f_V(V-1)\bigr)
+  =\min\left(\ln V,\ (V-1)\ln\frac{V}{V-1}\right),
+\]
+with strict inequality whenever $1<n<V-1$. First, $\ln V\ge\ln 2$ with equality only at $V=2$.
+Second, setting $k:=V-1\ge 1$, the binomial expansion gives, for every integer $k\ge 2$,
+\[
+  \left(1+\frac1k\right)^k=1+k\cdot\frac1k+\binom{k}{2}\frac{1}{k^2}+\dots>1+1=2
+  \implies (V-1)\ln\frac{V}{V-1}=\ln\!\left(1+\frac1k\right)^k>\ln 2,
+\]
+whereas at $k=1$ ($V=2$) it equals $\ln 2$. Consequently, for all integers $V\ge 2$ and
+$1\le n\le V-1$,
+\begin{equation}\label{eq:ln2-lemma}
+  n\ln\frac{V}{n}\ge\ln 2,\qquad\text{with equality if and only if }V=2\text{ and }n=1.
+\end{equation}
+Inserting~\eqref{eq:ln2-lemma} into~\eqref{eq:dS-ea} yields
+$\Delta\Sobs(\pi;e_a)\ge(k_B/V_a)n_{i_* a}\ln(V_{i_*}/n_{i_* a})\ge(k_B\ln 2)/V_a$, with
+equality if and only if $i_*$ is the unique index with $0<n_{i_* a}<V_{i_*}$ and
+$(V_{i_*},n_{i_* a})=(2,1)$.
+
+Finally, for $V_a=1$ on $V=(1,2)$, the symmetric matrix $n=\begin{pmatrix}0&1\\ 1&1\end{pmatrix}$
+has row and column sums $(1,2)$ and gives $\Delta\Sobs=k_B\ln 2$; for $V_a\ge 2$ on
+$V=(V_a,V_a-1,2)$, the symmetric matrix
+\[
+  n=\begin{pmatrix}0&V_a-1&1\\ V_a-1&0&0\\ 1&0&1\end{pmatrix}
+\]
+has row and column sums $(V_a,V_a-1,2)$, is realized by $\mathcal{N}(n)=(V_a!)^2(V_a-1)!\,4$
+bijections by Theorem~\ref{thm:identity}(1), and achieves
+$\Delta\Sobs(\pi;e_1)=\frac{k_B}{V_a}\bigl((V_a-1)\ln 1+1\ln 2\bigr)=(k_B\ln 2)/V_a$.
+\end{proof}
+
+\section{Exact Partition-Dependent Minimum and Phase Transition}\label{sec:phase}
+
+Before proving Theorem~\ref{thm:phase}, we check that every admissible single column extends to
+a full integer transportation matrix.
+
+\begin{lemma}[Greedy column extension]\label{lem:column-ext}
+An integer vector $(n_1,\dots,n_m)\in\mathbb{Z}_{\ge 0}^m$ occurs as column $a$
+($n_i=n_{ia}$) of a matrix $n\in\mathbb{Z}_{\ge 0}^{m\times m}$ satisfying
+Theorem~\ref{thm:identity}(1) if and only if $0\le n_i\le V_i$ for all $i$ and
+$\sum_{i=1}^m n_i=V_a$.
+\end{lemma}
+
+\begin{proof}
+Necessity is clear. Conversely, if $0\le n_i\le V_i$ and $\sum_{i=1}^m n_i=V_a$, the residual
+row capacities $R_i:=V_i-n_i\ge 0$ satisfy $\sum_{i=1}^m R_i=N-V_a=\sum_{j\ne a}V_j$. Proceeding
+inductively over the remaining columns $j\ne a$, set $n_{ij}:=\min(R_i,C_j)$ iteratively while
+updating $R_i\leftarrow R_i-n_{ij}$ and $C_j\leftarrow C_j-n_{ij}$ from $C_j=V_j$; since total
+row and column residuals remain equal at each step, every entry is a nonnegative integer and all
+margins are met exactly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phase}]
+Assume $V_a=\min_{1\le i\le m}V_i$, and let $(n_{1a},\dots,n_{ma})$ satisfy
+Lemma~\ref{lem:column-ext} with $\Delta\Sobs>0$. Let
+$r:=V_a-n_{aa}=\sum_{i\ne a}n_{ia}\in\{0,1,\dots,V_a\}$ be the number of microstates mapped out
+of $\Omega_a$. If $r=0$, then $n_{aa}=V_a$ and $n_{ia}=0$ ($i\ne a$), giving $\Delta\Sobs=0$;
+thus $1\le r\le V_a$.
+
+(1) Suppose $V_a=1$. Then $r=1$, so $n_{i_* a}=1$ for a single $i_*\ne a$ and
+$\Delta\Sobs=k_B\ln V_{i_*}$. This is positive if and only if $V_{i_*}\ge 2$ (requiring
+$V_+<\infty$), with minimum $k_B\ln V_+$ attained by swapping $\Omega_a$ with one element of a
+cell of size $V_+$.
+
+(2) Suppose $V_a\ge 2$. Since $m\ge 2$ and $V_{\min,\ne a}\ge V_a\ge 2$, setting
+$n_{aa}=V_a-1$ and $n_{i_* a}=1$ for a cell $i_*\ne a$ of volume $V_{\min,\ne a}$ achieves
+$\Delta\Sobs=k_B\Delta S_{\mathrm{trans}}>0$ via a single transposition. Now take any column
+with $\Delta\Sobs>0$ and consider two exhaustive cases for $r\in\{1,\dots,V_a\}$.
+
+\emph{Case 1: $1\le r\le V_a-1$.} For every $i\ne a$ with $n_{ia}>0$, we have
+$V_i\ge V_{\min,\ne a}$ and $n_{ia}\le r\implies\ln(r/n_{ia})\ge 0$. Hence
+\begin{equation}\label{eq:subadd}
+  \sum_{i\ne a:\,n_{ia}>0}n_{ia}\ln\frac{V_i}{n_{ia}}
+  \ge\sum_{i\ne a:\,n_{ia}>0}n_{ia}\ln\frac{V_{\min,\ne a}}{r}
+   +\sum_{i\ne a:\,n_{ia}>0}n_{ia}\ln\frac{r}{n_{ia}}
+  \ge r\ln\frac{V_{\min,\ne a}}{r}.
+\end{equation}
+Adding the $i=a$ term $(V_a-r)\ln\frac{V_a}{V_a-r}$ in~\eqref{eq:dS-ea} gives
+$\Delta\Sobs\ge(k_B/V_a)\Phi(r)$, where
+\[
+  \Phi(x):=(V_a-x)\ln\frac{V_a}{V_a-x}+x\ln\frac{V_{\min,\ne a}}{x},\qquad x\in(0,V_a).
+\]
+Since $\Phi''(x)=-\frac{1}{V_a-x}-\frac1x<0$, $\Phi$ is strictly concave on $[1,V_a-1]$, so
+$\min_{1\le r\le V_a-1}\Phi(r)=\min(\Phi(1),\Phi(V_a-1))$. Using $V_{\min,\ne a}\ge V_a$ and
+$V_a\ge 2$, a direct subtraction yields
+\[
+\begin{aligned}
+  \Phi(V_a-1)-\Phi(1)
+  &=\ln V_a+(V_a-1)\ln\frac{V_{\min,\ne a}}{V_a-1}
+   -(V_a-1)\ln\frac{V_a}{V_a-1}-\ln V_{\min,\ne a}\\
+  &=(V_a-2)\ln\frac{V_{\min,\ne a}}{V_a}\ge 0.
+\end{aligned}
+\]
+Thus $\min_{1\le r\le V_a-1}\Phi(r)=\Phi(1)=V_a\Delta S_{\mathrm{trans}}$.
+
+\emph{Case 2: $r=V_a$ ($n_{aa}=0$).} Let $S:=\{i\ne a:n_{ia}>0\}$.
+\begin{itemize}
+\item If $|S|=1$, say $S=\{i_*\}$, then $n_{i_* a}=V_a\le V_{i_*}$ and
+$\Delta\Sobs=k_B\ln(V_{i_*}/V_a)$. Positivity $\Delta\Sobs>0$ forces $V_{i_*}>V_a$, so
+$V_+<\infty$ and $\Delta\Sobs\ge k_B\ln(V_+/V_a)=k_B\Delta S_{\mathrm{coh}}$ (attained when
+$V_{i_*}=V_+$).
+\item If $|S|\ge 2$, pick one index $i_0\in S$ and put $r':=\sum_{i\in S\setminus\{i_0\}}n_{ia}$.
+Because $n_{ia}\ge 1$ for every $i\in S$, we have $1\le n_{i_0 a}=V_a-r'\le V_a-1$, so
+$1\le r'\le V_a-1$. Using $V_{i_0}\ge V_a$ on $i_0$ and~\eqref{eq:subadd} on $S\setminus\{i_0\}$
+yields
+\[
+  \sum_{i\in S}n_{ia}\ln\frac{V_i}{n_{ia}}
+  \ge(V_a-r')\ln\frac{V_a}{V_a-r'}+r'\ln\frac{V_{\min,\ne a}}{r'}
+  =\Phi(r')\ge\Phi(1)=V_a\Delta S_{\mathrm{trans}}.
+\]
+\end{itemize}
+Combining Cases~1 and~2 establishes~\eqref{eq:exact-min}.
+
+(3) Now assume $2\le V_a<V_{\min,\ne a}=V_+=:V_{\min}$. Multiplying
+$\Delta S_{\mathrm{coh}}-\Delta S_{\mathrm{trans}}$ by $V_a$ gives
+\[
+  V_a(\Delta S_{\mathrm{coh}}-\Delta S_{\mathrm{trans}})
+  =V_a\ln\frac{V_{\min}}{V_a}-(V_a-1)\ln\frac{V_a}{V_a-1}-\ln V_{\min}
+  =(V_a-1)\ln\frac{V_{\min}}{V_{\min}^*(V_a)},
+\]
+where $V_{\min}^*(V_a):=\frac{V_a^{(2V_a-1)/(V_a-1)}}{V_a-1}=\frac{V_a^2}{V_a-1}V_a^{1/(V_a-1)}$.
+Since $V_a-1\ge 1$, the sign of $\Delta S_{\mathrm{coh}}-\Delta S_{\mathrm{trans}}$ matches the
+sign of $V_{\min}-V_{\min}^*(V_a)$. Writing $u:=1/V_a$ and $L:=\ln V_a$, expanding
+\[
+\begin{aligned}
+  \frac{V_a^2}{V_a-1}&=V_a\bigl(1+u+u^2+O(u^3)\bigr),\\
+  V_a^{\frac{1}{V_a-1}}&=\exp\!\left(\frac{Lu}{1-u}\right)
+  =1+Lu+\left(\frac{L^2}{2}+L\right)u^2+O(L^3 u^3),
+\end{aligned}
+\]
+and multiplying gives~\eqref{eq:Vstar}. Table~\ref{tab:crossover} lists $V_{\min}^*(V_a)$ for
+$2\le V_a\le 8$.
+
+\begin{table}[ht]
+\centering
+\caption{Critical bath volume $V_{\min}^*(V_a)$ separating coherent wholesale injection from single-microstate transposition.}\label{tab:crossover}
+\begin{tabular}{cccc}
+\toprule
+$V_a$ & $V_{\min}^*(V_a)$ & Coherent-injection regime ($V_{\min}$) & Single-transposition regime ($V_{\min}$) \\
+\midrule
+$2$ & $8.000000$ & $3,\dots,7$ (tie at $8$) & $\ge 9$ (tie at $8$) \\
+$3$ & $7.794229$ & $4,\dots,7$ & $\ge 8$ \\
+$4$ & $8.466139$ & $5,\dots,8$ & $\ge 9$ \\
+$5$ & $9.345930$ & $6,\dots,9$ & $\ge 10$ \\
+$6$ & $10.302977$ & $7,\dots,10$ & $\ge 11$ \\
+$7$ & $11.295215$ & $8,\dots,11$ & $\ge 12$ \\
+$8$ & $12.305373$ & $9,\dots,12$ & $\ge 13$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Finally, suppose $(V_a,V_{\min})\in\mathbb{Z}_{\ge 2}\times\mathbb{Z}_{>V_a}$ satisfies
+$V_{\min}=V_{\min}^*(V_a)$. Raising both sides to the positive integer power $V_a-1\ge 1$ gives
+\[
+  V_{\min}^{V_a-1}=\frac{V_a^{2V_a-1}}{(V_a-1)^{V_a-1}}\in\mathbb{Z}.
+\]
+Because $\gcd(V_a,V_a-1)=1$, Euclid's lemma implies
+$\gcd\bigl(V_a^{2V_a-1},(V_a-1)^{V_a-1}\bigr)=1$. A reduced fraction with positive denominator
+equals an integer if and only if its denominator is $1$; hence $(V_a-1)^{V_a-1}=1$, which forces
+$V_a-1=1$, i.e., $V_a=2$ and $V_{\min}=2^3=8$, where
+$\Delta S_{\mathrm{coh}}=\ln(8/2)=2\ln 2=\frac12(\ln 2+\ln 8)=\Delta S_{\mathrm{trans}}$.
+\end{proof}
+
+\section{Sharpness Counterexamples and Reversibility Audit}\label{sec:sharpness}
+
+\begin{proof}[Proof of Proposition~\ref{prop:counterexamples}]
+(1) For $V=(2,2)$ and $T_\epsilon=\begin{pmatrix}1-\epsilon&\epsilon\\ \epsilon&1-\epsilon\end{pmatrix}$
+($0<\epsilon<1$), $p'=T_\epsilon e_1=(1-\epsilon,\epsilon)^T$, so
+$\Sobs(p')=k_B[(1-\epsilon)\ln\frac{2}{1-\epsilon}+\epsilon\ln\frac{2}{\epsilon}]=k_B\ln 2+k_B h_2(\epsilon)$,
+giving $\Delta\Sobs(T_\epsilon;e_1)=k_B h_2(\epsilon)\to 0^+$ as $\epsilon\to 0^+$.
+
+(2) For $\tilde{\rho}_0:=\pi_*\rho_{e_a}$, its initial macrostate distribution is $p'$ (with
+$\Sobs(p')=\Sobs(e_a)+\Delta\Sobs(\pi;e_a)$), whereas $(\pi^{-1})_*\tilde{\rho}_0=\rho_{e_a}$
+has macrostate distribution $e_a$, so evolving $\tilde{\rho}_0$ under $\pi^{-1}\in\Sym(\Omega)$
+changes macrostate entropy by $\Sobs(e_a)-\Sobs(p')=-\Delta\Sobs(\pi;e_a)<0$. Note that
+$\tilde{\rho}_0\ne\rho_{p'}$ precisely because $\Sfine(\tilde{\rho}_0)=\Sobs(e_a)<\Sobs(p')=\Sfine(\rho_{p'})$:
+the forward step $\pi$ converts $0$ macrostate entropy defect into positive intra-cell
+Kullback--Leibler correlation $\DKL(\tilde{\rho}_0\|\rho_{p'})=\Delta\Sobs(\pi;e_a)/k_B>0$, which
+$\pi^{-1}$ coherently unwinds.
+
+(3) On $V=(4,2,2)$ and $a=1$, $n=\begin{pmatrix}0&2&2\\ 2&0&0\\ 2&0&0\end{pmatrix}$ satisfies
+Theorem~\ref{thm:identity}(1) and maps $e_1=(1,0,0)^T$ to $p'=(0,\frac12,\frac12)^T$. Here
+$\SBoltz(e_1)=k_B\ln 4$, $\SBoltz(p')=k_B(\frac12\ln 2+\frac12\ln 2)=k_B\ln 2$ (so
+$\Delta\SBoltz=-k_B\ln 2<0$), while $k_B(H(p')-H(e_1))=k_B(\ln 2-0)=+k_B\ln 2$, giving
+$\Delta\Sobs=0$ in agreement with Theorem~\ref{thm:identity}(3a) ($\pi(\Omega_1)=\Omega_2\sqcup\Omega_3$).
+
+(4) On $V=(10,9,2)$ and $a=1$, $n=\begin{pmatrix}0&9&1\\ 9&0&0\\ 1&0&1\end{pmatrix}$ satisfies
+Theorem~\ref{thm:identity}(1) and yields
+$\Delta\Sobs(\pi;e_1)=\frac{k_B}{10}(9\ln\frac99+1\ln\frac21)=\frac{k_B\ln 2}{10}$, strictly
+less than the single-transposition jump $\frac{k_B}{10}(9\ln\frac{10}{9}+\ln 2)$ because
+$V_1=10>\min_i V_i=2$ allows $9$ microstates to fill $\Omega_2$ without intra-cell dilution.
+\end{proof}
+
+\begin{remark}[Code and verification archive]
+All proofs in Sections~\ref{sec:identity}--\ref{sec:sharpness} are self-contained pen-and-paper
+arguments. The standalone Python~3 script \code{anc/verify.py} (standard library only)
+independently verifies~\eqref{eq:multiplicity} and~\eqref{eq:retro-kl} over all permutations
+for $N\le 7$, checks~\eqref{eq:universal-gap} and~\eqref{eq:exact-min} across all $1{,}578$
+partitions and $417{,}833$ integer transition columns for $N\le 18$, and confirms~\eqref{eq:Vstar}
+and uniqueness of $(2,8)$ up to $V_a=1000$. The source, verification script, and output log are
+archived at \href{https://doi.org/10.5281/zenodo.24907019}{doi:10.5281/\allowbreak zenodo.\allowbreak 24907019}
+and \url{https://github.com/tommac/quantized-second-law}.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{Brualdi}
+R.~A. Brualdi, \emph{Combinatorial Matrix Classes}, Encyclopedia of Mathematics and its
+Applications, Vol.~108, Cambridge University Press, Cambridge, 2006,
+\href{https://doi.org/10.1017/CBO9780511721182}{doi:10.1017/\allowbreak CBO9780511721182}.
+
+\bibitem{Buscemi23}
+F.~Buscemi, J.~Schindler, and D.~\v{S}afr\'anek, Observational entropy, coarse-grained states,
+and the Petz recovery map: information-theoretic properties and bounds, \emph{New J.\ Phys.}
+\textbf{25} (2023), 053002,
+\href{https://doi.org/10.1088/1367-2630/accd11}{doi:10.1088/\allowbreak 1367-2630/\allowbreak accd11}.
+
+\bibitem{CoverThomas}
+T.~M. Cover and J.~A. Thomas, \emph{Elements of Information Theory}, 2nd ed., Wiley, Hoboken,
+NJ, 2006,
+\href{https://doi.org/10.1002/047174882X}{doi:10.1002/\allowbreak 047174882X}.
+
+\bibitem{EspositoVdB}
+M.~Esposito and C.~Van den Broeck, Three detailed fluctuation theorems, \emph{Phys.\ Rev.\ Lett.}
+\textbf{104} (2010), 090601,
+\href{https://doi.org/10.1103/PhysRevLett.104.090601}{doi:10.1103/\allowbreak PhysRevLett.104.090601}.
+
+\bibitem{GLTZ}
+S.~Goldstein, J.~L. Lebowitz, R.~Tumulka, and N.~Zangh\`i, Gibbs and Boltzmann entropy in
+classical and quantum mechanics, in \emph{Statistical Mechanics and Scientific Explanation:
+Determinism, Indeterminism and Laws of Nature}, V.~Allori (ed.), World Scientific, Singapore,
+2020, pp.~519--581,
+\href{https://doi.org/10.1142/9789811211720_0014}{doi:10.1142/\allowbreak 9789811211720\_0014}.
+
+\bibitem{Jaynes}
+E.~T. Jaynes, Gibbs vs Boltzmann entropies, \emph{Amer.\ J.\ Phys.} \textbf{33} (1965),
+391--398,
+\href{https://doi.org/10.1119/1.1971557}{doi:10.1119/\allowbreak 1.1971557}.
+
+\bibitem{Landauer}
+R.~Landauer, Irreversibility and heat generation in the computing process,
+\emph{IBM J.\ Res.\ Dev.} \textbf{5} (1961), 183--191,
+\href{https://doi.org/10.1147/rd.53.0183}{doi:10.1147/\allowbreak rd.53.0183}.
+
+\bibitem{LiebYngvason}
+E.~H. Lieb and J.~Yngvason, The physics and mathematics of the second law of thermodynamics,
+\emph{Phys.\ Rep.} \textbf{310} (1999), 1--96,
+\href{https://doi.org/10.1016/S0370-1573(98)00082-9}{doi:10.1016/\allowbreak S0370-1573(98)\allowbreak 00082-9}.
+
+\bibitem{Safranek19}
+D.~\v{S}afr\'anek, J.~M. Deutsch, and A.~Aguirre, Quantum coarse-grained entropy and
+thermodynamics, \emph{Phys.\ Rev.\ A} \textbf{99} (2019), 010101(R),
+\href{https://doi.org/10.1103/PhysRevA.99.010101}{doi:10.1103/\allowbreak PhysRevA.99.010101}.
+
+\bibitem{Safranek21}
+D.~\v{S}afr\'anek, A.~Aguirre, J.~Schindler, and J.~M. Deutsch, A brief introduction to
+observational entropy, \emph{Found.\ Phys.} \textbf{51} (2021), 101,
+\href{https://doi.org/10.1007/s10701-021-00498-x}{doi:10.1007/\allowbreak s10701-021-00498-x}.
+
+\bibitem{Shannon}
+C.~E. Shannon, A mathematical theory of communication, \emph{Bell Syst.\ Tech.\ J.} \textbf{27}
+(1948), 379--423 and 623--656,
+\href{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}{doi:10.1002/\allowbreak j.1538-7305.1948.tb01338.x}.
+
+\bibitem{StrasbergEsposito}
+P.~Strasberg and M.~Esposito, Non-Markovianity and negative entropy production rates,
+\emph{Phys.\ Rev.\ E} \textbf{99} (2019), 012120,
+\href{https://doi.org/10.1103/PhysRevE.99.012120}{doi:10.1103/\allowbreak PhysRevE.99.012120}.
+
+\end{thebibliography}
+
+\end{document}
