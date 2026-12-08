@@ -1,7 +1,7 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1.2in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \emergencystretch=1.5em
 
 \newtheorem{theorem}{Theorem}
@@ -19,40 +19,38 @@
 \newcommand{\DKL}{D_{\mathrm{KL}}}
 \newcommand{\Sym}{\operatorname{Sym}}
 \newcommand{\Autvol}{\operatorname{Aut}_{\mathrm{vol}}}
-\newcommand{\code}[1]{{\ttfamily\let\codeus\_\def\_{\codeus\allowbreak}#1}}
 
-\title[Quantized entropy production under reversible bijections]{Quantized entropy production and a sharp coherent-to-transposition phase transition under reversible microscopic bijections}
+\title[Minimum one-step observational entropy increase]{Minimum positive one-step observational entropy increase and a coherent-to-transposition crossover under reversible microscopic bijections}
 \author{Tom Maciejewski}
 \address{Independent researcher, New Jersey, USA}
 \email{tommaciejewski4@gmail.com}
 \subjclass[2020]{82B03, 82C03, 94A17, 15B51, 05A05}
 \keywords{second law of thermodynamics, observational entropy, Boltzmann entropy, reversible
-bijection, quantized entropy gap, integer transportation matrix, phase transition}
+bijection, quantized entropy gap, integer transportation matrix, regime crossover}
 
 \begin{document}
 
 \begin{abstract}
-In continuous doubly-stochastic Markov and unitary models of coarse-grained thermodynamics,
-positive entropy production can be arbitrarily small ($\inf_{\Delta S>0}\Delta S=0$). In an
-exact finite isolated classical system $\Omega=\bigsqcup_{i=1}^m\Omega_i$ of
-$N=\sum_{i=1}^m V_i$ microstates evolving under an invertible deterministic bijection
-$\pi\in\operatorname{Sym}(\Omega)$---a discrete Liouville dynamics that strictly preserves
-fine-grained Gibbs--Shannon entropy---microstate indivisibility forces the intersection counts
-$n_{ij}=|\pi(\Omega_j)\cap\Omega_i|$ to be nonnegative integers. Without invoking molecular
-chaos or external reservoirs, we prove four exact results for Boltzmann--observational
-macrostate entropy $S_{\mathrm{obs}}(p)=k_B\sum_i p_i\ln(V_i/p_i)$: (1) an exact Bayesian
-retrodictive Kullback--Leibler decomposition together with the bijection multiplicity formula
-$\mathcal{N}(n)=(\prod_i (V_i!)^2)/\prod_{i,j} n_{ij}!$ and the wreath-product characterization
-of universally reversible dynamics; (2) a universal Landauer-type quantum
-$\Delta S_{\mathrm{obs}}(\pi;e_a)\ge (k_B\ln 2)/V_a$ for every nonzero transition out of any
-macrostate $\Omega_a$, achieved if and only if $\pi(\Omega_a)$ fills whole macrostates of sum
-$V_a-1$ plus one microstate in a binary cell ($V_{i_*}=2$); (3) for every minimal-volume
-macrostate ($2\le V_a=\min_i V_i$), the exact minimum positive jump
-$k_B\min\{\ln(V_+/V_a),\,V_a^{-1}[(V_a-1)\ln(V_a/(V_a-1))+\ln V_{\min,\ne a}]\}$, revealing a
-transition at $V_{\min}^*(V_a)=\frac{V_a^2}{V_a-1}V_a^{1/(V_a-1)}=V_a+\ln V_a+1+o(1)$ from
-coherent wholesale injection to single-microstate transposition; and (4) by coprimality
-$\gcd(V_a,V_a-1)=1$, uniqueness of $(V_a,V_{\min})=(2,8)$ as the sole integer coexistence point
-in $\mathbb{Z}_{\ge 2}\times\mathbb{Z}_{>V_a}$.
+In continuous doubly-stochastic Markov and continuous-angle unitary models of coarse-grained
+thermodynamics---or under mixed initial macrostate distributions---positive one-step entropy
+increases can be arbitrarily small ($\inf_{\Delta S>0}\Delta S=0$). For a finite isolated
+classical system $\Omega=\bigsqcup_{i=1}^m\Omega_i$ of $N=\sum_{i=1}^m V_i$ microstates evolving
+for one step under an invertible bijection $\pi\in\operatorname{Sym}(\Omega)$ from a uniformly
+occupied macrostate cell $\Omega_a$ ($p=e_a$), microstate indivisibility forces the overlap
+counts $n_{ij}=|\pi(\Omega_j)\cap\Omega_i|$ to be nonnegative integers. Building on the
+classical fixed-margin contingency-table multiplicity $\mathcal{N}(n)=(\prod_i(V_i!)^2)/\prod_{i,j}n_{ij}!$
+and the Bayesian retrodictive Kullback--Leibler decomposition of observational entropy
+$S_{\mathrm{obs}}(p)=k_B\sum_i p_i\ln(V_i/p_i)$ (with wreath-product characterization of
+universally zero-production bijections), we prove: (1) a universal Landauer-type minimum
+positive one-step jump $\Delta S_{\mathrm{obs}}(\pi;e_a)\ge(k_B\ln 2)/V_a$, attained if and only
+if $\pi(\Omega_a)$ fills whole cells of sum $V_a-1$ plus one microstate in a binary cell
+$V_{i_*}=2$ (realized on $(V_a,V_a-1,2)$ by $4(V_a!)^2$ bijections); (2) for every
+minimal-volume cell $2\le V_a=\min_i V_i$, the exact minimum positive one-step jump
+$k_B\min\{\ln(V_+/V_a),\,V_a^{-1}[(V_a-1)\ln(V_a/(V_a-1))+\ln V_{\min,\ne a}]\}$; and (3) under
+the strict-minimum hypothesis $2\le V_a<V_{\min,\ne a}=V_+=:V_{\min}$, a crossover at
+$V_{\min}^*(V_a)=\frac{V_a^2}{V_a-1}V_a^{1/(V_a-1)}=V_a+\ln V_a+1+o(1)$ between coherent
+injection and single-microstate transposition, with $(V_a,V_{\min})=(2,8)$ as the unique
+strict-regime integer tie (contrasted with tied-minimum $V=(2,2,4)$).
 \end{abstract}
 
 \maketitle
@@ -76,38 +74,45 @@ Jaynes~\cite{Jaynes} and developed systematically in the modern theory of \emph{
 entropy} by \v{S}afr\'anek, Deutsch, and Aguirre~\cite{Safranek19,Safranek21}, Buscemi,
 Schindler, and \v{S}afr\'anek~\cite{Buscemi23}, Strasberg and Esposito~\cite{StrasbergEsposito},
 and Goldstein, Lebowitz, Tumulka, and Zangh\`i~\cite{GLTZ}. In all continuous-state or
-continuous-parameter unitary/Markov treatments, however, positive entropy production is
-\emph{gapless}: a continuous one-parameter family $U_\theta=e^{-i\theta H}$ or
-$T_\epsilon=(1-\epsilon)I+\epsilon P$ produces $\Delta\Sobs=O(\theta^2)$ or $O(\epsilon\ln(1/\epsilon))\to 0^+$,
-so $\inf_{\Delta S>0}\Delta S=0$.
+continuous-parameter unitary/Markov treatments, however, positive one-step entropy increase is
+\emph{gapless}: for instance, rotating a two-level projector $|0\rangle\langle 0|$ measured in
+$\{|0\rangle\langle 0|,|1\rangle\langle 1|\}$ by
+$U_\theta=\bigl(\begin{smallmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{smallmatrix}\bigr)$
+yields $\Delta\Sobs=k_B h_2(\sin^2\theta)\sim 2k_B\theta^2\ln(1/|\theta|)\to 0^+$ as $\theta\to 0$,
+and a Markov relaxation $T_\epsilon=(1-\epsilon)I+\epsilon P$ yields
+$O(\epsilon\ln(1/\epsilon))\to 0^+$, so $\inf_{\Delta S>0}\Delta S=0$.
 
 In an exact finite isolated classical system $\Omega=\bigsqcup_{i=1}^m\Omega_i$ of cardinality
-$N=|\Omega|=\sum_{i=1}^m V_i$ ($V_i:=|\Omega_i|\in\mathbb{Z}_{\ge 1}$) evolving under an
-invertible deterministic permutation $\pi\in\Sym(\Omega)$, something fundamentally new happens.
+$N=|\Omega|=\sum_{i=1}^m V_i$ ($V_i:=|\Omega_i|\in\mathbb{Z}_{\ge 1}$) evolving for one step
+under an invertible deterministic permutation $\pi\in\Sym(\Omega)$ from a \emph{uniformly
+occupied single macrostate} $\Omega_a$ ($p=e_a$), something fundamentally different happens.
 Microstates are indivisible: the overlap counts $n_{ij}:=|\pi(\Omega_j)\cap\Omega_i|$ cannot
 vary continuously, but are constrained to the finite lattice of nonnegative integer
 transportation matrices~\cite{Brualdi} with row and column margins $(V_1,\dots,V_m)$.
-Consequently, nonzero entropy production under reversible deterministic bijections is
-\emph{strictly quantized}. What is the universal quantum of positive entropy production, what
-is the exact partition-dependent minimum for a system prepared in a low-entropy macrostate, and
-which microscopic permutations achieve minimal dissipation?
+Consequently, positive one-step observational entropy increase from any uniformly occupied cell
+is \emph{strictly bounded away from zero} (by contrast, continuously varying mixed initial
+macrostate weights $p\in\Delta_m$ near equilibrium remain gapless even under a fixed discrete
+bijection; see Proposition~\ref{prop:counterexamples}(5)). What is the universal minimum
+positive one-step jump from a uniformly occupied cell, what is the exact partition-dependent
+minimum for a lowest-entropy cell, and which occupancy columns and microscopic permutations
+attain minimal dissipation?
 
-In this paper we solve these questions completely by pure pen-and-paper combinatorics and
-convex/concave analysis, without invoking molecular chaos, Markovianity, or external heat baths.
+In this paper we answer these questions by elementary combinatorics and concave analysis,
+without invoking molecular chaos, Markovianity, or external heat baths.
 Table~\ref{tab:reversibility} summarizes how microscopic reversibility is preserved throughout.
 
 \begin{table}[ht]
 \centering
 \caption{Microscopic reversibility and non-circularity ledger.}\label{tab:reversibility}
-\begin{tabular}{@{}p{0.27\textwidth}p{0.28\textwidth}p{0.40\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
 \toprule
 Feature & Treatment here & Consequence \\
 \midrule
 Microscopic law $\pi:\Omega\to\Omega$ & Bijection in $\Sym(\Omega)$ & $\Sfine(\pi_*\rho_0)=\Sfine(\rho_0)$ identically \\
 Molecular chaos / Markov & Never assumed & Single exact deterministic step \\
 Initial state $\rho_p(\omega)=p_j/V_j$ & Microcanonical on each $\Omega_j$ & $\Sfine(\rho_p)=\Sobs(p)$; no intra-cell bias \\
-Loschmidt inverse $\pi^{-1}$ & Bijection in $\Sym(\Omega)$ & Lowers $\Sobs$ on $\pi_*\rho_p$; raises on $\rho_{p'}$ \\
-Microstate indivisibility & $n_{ij}\in\mathbb{Z}_{\ge 0}$ & Positive gap $\Delta\Sobs\ge(k_B\ln 2)/V_a$ \\
+Loschmidt inverse $\pi^{-1}$ & Bijection in $\Sym(\Omega)$ & $\Delta\Sobs\le 0$ on $\pi_*\rho_p$; $\ge 0$ on $\rho_{p'}$ (strict iff $\Delta\Sobs(\pi;p)>0$) \\
+Single-cell indivisibility ($p=e_a$) & $n_{ia}\in\mathbb{Z}_{\ge 0}$ & $\Delta\Sobs(\pi;e_a)=0$ or $\Delta\Sobs(\pi;e_a)\ge(k_B\ln 2)/V_a$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -134,11 +139,15 @@ $(\pi_*\rho_p)(\omega):=\rho_p(\pi^{-1}(\omega))$ induces the evolved macrostate
   =\sum_{j=1}^m\frac{n_{ij}}{V_j}\,p_j,\qquad
   n_{ij}:=|\pi(\Omega_j)\cap\Omega_i|\in\mathbb{Z}_{\ge 0},
 \end{equation}
-and macrostate entropy production $\Delta\Sobs(\pi;p):=\Sobs(p')-\Sobs(p)$. Preparation in a
-single definite macrostate $\Omega_a$ corresponds to the basis vector $e_a\in\Delta_m$, for
-which $\Sobs(e_a)=k_B\ln V_a$.
+and one-step macrostate entropy change $\Delta\Sobs(\pi;p):=\Sobs(p')-\Sobs(p)$. Preparation in a
+single uniformly occupied macrostate $\Omega_a$ corresponds to the basis vector $e_a\in\Delta_m$,
+for which $\Sobs(e_a)=k_B\ln V_a$. We first collect in one self-contained theorem the fixed-margin
+contingency-table bijection count (a classical double-coset/multinomial count~\cite{Brualdi}),
+the Bayesian retrodictive Kullback--Leibler decomposition underlying coarse-grained and
+observational-entropy positivity~\cite{Jaynes,CoverThomas,Safranek19,Safranek21,Buscemi23}, and
+the resulting zero-production wreath-product characterization.
 
-\begin{theorem}[Retrodictive decomposition, bijection multiplicity, and reversibility group]\label{thm:identity}
+\begin{theorem}[Preliminaries: bijection multiplicity, retrodictive decomposition, and zero-production group]\label{thm:identity}
 Let $\Omega=\bigsqcup_{i=1}^m\Omega_i$ have cell volumes $(V_1,\dots,V_m)$.
 \begin{enumerate}
 \item \emph{(Integer margin characterization and exact multiplicity.)} A matrix
@@ -193,10 +202,10 @@ the extensive total entropy defect $V_a\,\Delta\Sobs(\pi;e_a)=k_B\sum_{i:\,n_{ia
 summed over the $V_a$ microstates of $\Omega_a$ has exact minimum $k_B\ln 2$, created by
 injecting a single microstate into a binary cell of ambiguity $V_{i_*}=2$. When $\Omega_a$ is a
 lowest-entropy (minimal-volume) macrostate, however, no proper subset of outside cells can sum
-to $V_a-1$, and the true minimum gap jumps sharply upward and undergoes a structural phase
-transition.
+to $V_a-1$, and the minimum positive one-step jump increases sharply and exhibits an arithmetic
+crossover between coherent wholesale injection and single-microstate transposition.
 
-\begin{theorem}[Exact minimum gap and coherent-to-transposition phase transition]\label{thm:phase}
+\begin{theorem}[Exact minimal-cell gap and coherent-to-transposition crossover]\label{thm:phase}
 Suppose $\Omega_a$ has minimal volume among all macrostates: $V_a=\min_{1\le i\le m}V_i$. Put
 $V_{\min,\ne a}:=\min_{i\ne a}V_i\ge V_a$ and
 $V_+:=\min(\{V_i:V_i>V_a\}\cup\{+\infty\})$ (with the convention $\ln(+\infty/V_a):=+\infty$).
@@ -210,23 +219,32 @@ over $\Sym(\Omega)$ is
   =k_B\min\left\{
     \underbrace{\ln\frac{V_+}{V_a}}_{\Delta S_{\mathrm{coh}}},\ 
     \underbrace{\frac{1}{V_a}\left[(V_a-1)\ln\frac{V_a}{V_a-1}+\ln V_{\min,\ne a}\right]}_{\Delta S_{\mathrm{trans}}}
-  \right\},
+  \right\}.
 \end{equation}
-where $\Delta S_{\mathrm{coh}}$ is realized by injecting all of $\Omega_a$ coherently into a
-single cell of volume $V_+$ ($H(p')=0$, pure Boltzmann volume growth) and $\Delta S_{\mathrm{trans}}$
-is realized by a single transposition $\pi=(\omega_1\ \omega_2)$ exchanging one microstate
-$\omega_1\in\Omega_a$ with one microstate $\omega_2$ in a cell of volume $V_{\min,\ne a}$.
-\item \emph{(Critical bath size and arithmetic uniqueness of coexistence.)} Suppose
-$2\le V_a<V_{\min,\ne a}=V_+=:V_{\min}$, and define the critical bath volume
+Here $\Delta\Sobs(\pi;e_a)$ depends only on the occupancy column $(n_{1a},\dots,n_{ma})$:
+whenever $V_+<\infty$, $\Delta S_{\mathrm{coh}}$ is realized by the coherent-injection column
+$n_{i_* a}=V_a$ into a single cell $\Omega_{i_*}$ of volume $V_+$ ($H(p')=0$, pure Boltzmann
+volume growth, realized by any bijection mapping $\Omega_a$ into $\Omega_{i_*}$), while
+$\Delta S_{\mathrm{trans}}$ is always finite and realized by the column $n_{aa}=V_a-1$,
+$n_{i_* a}=1$ into a cell $\Omega_{i_*}$ ($i_*\ne a$) of volume $V_{\min,\ne a}$ (for which a
+single transposition $\pi=(\omega_1\ \omega_2)$ with $\omega_1\in\Omega_a$,
+$\omega_2\in\Omega_{i_*}$ is a canonical realizing bijection among all bijections sharing that
+column).
+\item \emph{(Strict-minimum crossover and arithmetic uniqueness of $(2,8)$.)} Under the
+\emph{strict-minimum hypothesis} $2\le V_a<V_{\min,\ne a}$ (so that
+$V_{\min,\ne a}=V_+=:V_{\min}<\infty$), define the critical outside-cell volume
 \begin{equation}\label{eq:Vstar}
   V_{\min}^*(V_a):=\frac{V_a^2}{V_a-1}\,V_a^{\frac{1}{V_a-1}}
   =V_a+\ln V_a+1+\frac{(\ln V_a)^2+4\ln V_a+2}{2V_a}+O\!\left(\frac{\ln^3 V_a}{V_a^2}\right).
 \end{equation}
 Then $\Delta S_{\mathrm{coh}}<\Delta S_{\mathrm{trans}}$ for $V_a<V_{\min}<V_{\min}^*(V_a)$,
 $\Delta S_{\mathrm{trans}}<\Delta S_{\mathrm{coh}}$ for $V_{\min}>V_{\min}^*(V_a)$, and across
-all integer pairs $(V_a,V_{\min})\in\mathbb{Z}_{\ge 2}\times\mathbb{Z}_{>V_a}$, exact
-coexistence $\Delta S_{\mathrm{coh}}=\Delta S_{\mathrm{trans}}$ occurs \emph{uniquely} at
-$(V_a,V_{\min})=(2,8)$, where both mechanisms yield $\Delta S_{\min}=2k_B\ln 2$.
+all strict-regime integer pairs $(V_a,V_{\min})\in\mathbb{Z}_{\ge 2}\times\mathbb{Z}_{>V_a}$,
+exact equality $\Delta S_{\mathrm{coh}}=\Delta S_{\mathrm{trans}}$ occurs \emph{uniquely} at
+$(V_a,V_{\min})=(2,8)$, where both mechanisms yield $\Delta S_{\min}=2k_B\ln 2$. (By contrast,
+in the tied-minimum regime $V_{\min,\ne a}=V_a<V_+<\infty$, equality
+$\Delta S_{\mathrm{coh}}=\Delta S_{\mathrm{trans}}$ already occurs on $V=(2,2,4)$, $a=1$, where
+both yield $k_B\ln 2$; see Proposition~\ref{prop:counterexamples}(6).)
 \end{enumerate}
 \end{theorem}
 
@@ -249,6 +267,16 @@ so $\Delta\Sobs=0$.
 ($V_1=10>V_2=9$), mapping $9$ microstates of $\Omega_1$ onto $\Omega_2$ and $1$ into $\Omega_3$
 attains the universal bound $(k_B\ln 2)/10$, strictly below the transposition value
 $\frac{k_B}{10}(9\ln\frac{10}{9}+\ln 2)$.
+\item \emph{(Gaplessness for mixed initial macrostate distributions.)} On $V=(1,2)$ under the
+fixed transposition $\pi=(1\ 2)$ ($n=\bigl(\begin{smallmatrix}0&1\\ 1&1\end{smallmatrix}\bigr)$),
+the mixed initial macrostate family $p_\delta=(\frac13+\delta,\frac23-\delta)$
+($0<|\delta|<\frac13$) satisfies $\Delta\Sobs(\pi;p_\delta)=\frac{27}{16}k_B\delta^2+O(\delta^3)\to 0^+$
+as $\delta\to 0$, showing that single-cell preparation $p=e_a$ is essential for a positive gap.
+\item \emph{(Dropping strictness $V_a<V_{\min,\ne a}$ in Theorem~\ref{thm:phase}(3).)} On the
+tied-minimum partition $V=(2,2,4)$ with $a=1$ ($V_a=V_{\min,\ne a}=2$, $V_+=4$), coherent
+injection into $\Omega_3$ gives $\Delta S_{\mathrm{coh}}=\ln(4/2)=\ln 2$ and single
+transposition with $\Omega_2$ gives $\Delta S_{\mathrm{trans}}=\frac12(\ln 2+\ln 2)=\ln 2$,
+demonstrating why strict inequality $V_a<V_{\min,\ne a}$ is essential for uniqueness of $(2,8)$.
 \end{enumerate}
 \end{proposition}
 
@@ -364,8 +392,12 @@ $V=(V_a,V_a-1,2)$, the symmetric matrix
 \[
   n=\begin{pmatrix}0&V_a-1&1\\ V_a-1&0&0\\ 1&0&1\end{pmatrix}
 \]
-has row and column sums $(V_a,V_a-1,2)$, is realized by $\mathcal{N}(n)=(V_a!)^2(V_a-1)!\,4$
-bijections by Theorem~\ref{thm:identity}(1), and achieves
+has row and column sums $(V_a,V_a-1,2)$, is realized by
+\[
+  \mathcal{N}(n)=\frac{(V_a!)^2((V_a-1)!)^2(2!)^2}{(V_a-1)!\,(V_a-1)!\,1!\,1!\,1!}=4(V_a!)^2
+\]
+bijections by Theorem~\ref{thm:identity}(1) (for example, $4(3!)^2=144$ bijections on
+$V=(3,2,2)$), and achieves
 $\Delta\Sobs(\pi;e_1)=\frac{k_B}{V_a}\bigl((V_a-1)\ln 1+1\ln 2\bigr)=(k_B\ln 2)/V_a$.
 \end{proof}
 
@@ -529,18 +561,62 @@ Theorem~\ref{thm:identity}(1) and yields
 $\Delta\Sobs(\pi;e_1)=\frac{k_B}{10}(9\ln\frac99+1\ln\frac21)=\frac{k_B\ln 2}{10}$, strictly
 less than the single-transposition jump $\frac{k_B}{10}(9\ln\frac{10}{9}+\ln 2)$ because
 $V_1=10>\min_i V_i=2$ allows $9$ microstates to fill $\Omega_2$ without intra-cell dilution.
+
+(5) On $V=(1,2)$ with $n=\begin{pmatrix}0&1\\ 1&1\end{pmatrix}$ and
+$p_\delta=(\frac13+\delta,\frac23-\delta)^T$,~\eqref{eq:p-prime} gives
+$p'_\delta=(\frac13-\frac\delta2,\frac23+\frac\delta2)^T$. Expanding
+$\Sobs(q)=k_B[q_1\ln(1/q_1)+q_2\ln(2/q_2)]$ around the global microcanonical fixed point
+$q_*=(\frac13,\frac23)^T$ (where $\nabla\Sobs(q_*)$ is orthogonal to $(1,-1)^T$ and the second
+directional derivative along $(1,-1)^T$ is $-k_B(3+\frac32)=-\frac92 k_B$) yields
+$\Sobs(p_\delta)=\Sobs(q_*)-\frac94 k_B\delta^2+O(\delta^3)$ and
+$\Sobs(p'_\delta)=\Sobs(q_*)-\frac9{16}k_B\delta^2+O(\delta^3)$, hence
+$\Delta\Sobs(\pi;p_\delta)=\frac{27}{16}k_B\delta^2+O(\delta^3)>0$ for small $\delta\ne 0$,
+vanishing continuously as $\delta\to 0$.
+
+(6) On $V=(2,2,4)$ with $a=1$, both $c_{\mathrm{coh}}=(0,0,2)^T$ (realized by
+$n=\bigl(\begin{smallmatrix}0&0&2\\ 0&2&0\\ 2&0&2\end{smallmatrix}\bigr)$) and
+$c_{\mathrm{trans}}=(1,1,0)^T$ (realized by
+$n=\bigl(\begin{smallmatrix}1&1&0\\ 1&1&0\\ 0&0&4\end{smallmatrix}\bigr)$) extend by
+Lemma~\ref{lem:column-ext} and satisfy
+$\Delta\Sobs=k_B\ln\frac42=\frac{k_B}{2}(\ln 2+\ln 2)=k_B\ln 2$, matching~\eqref{eq:exact-min}.
 \end{proof}
 
-\begin{remark}[Code and verification archive]
-All proofs in Sections~\ref{sec:identity}--\ref{sec:sharpness} are self-contained pen-and-paper
-arguments. The standalone Python~3 script \code{anc/verify.py} (standard library only)
-independently verifies~\eqref{eq:multiplicity} and~\eqref{eq:retro-kl} over all permutations
-for $N\le 7$, checks~\eqref{eq:universal-gap} and~\eqref{eq:exact-min} across all $1{,}578$
-partitions and $417{,}833$ integer transition columns for $N\le 18$, and confirms~\eqref{eq:Vstar}
-and uniqueness of $(2,8)$ up to $V_a=1000$. The source, verification script, and output log are
-archived at \href{https://doi.org/10.5281/zenodo.24907019}{doi:10.5281/\allowbreak zenodo.\allowbreak 24907019}
+\subsection*{Code and verification archive}
+The combinatorial preliminaries (Theorem~\ref{thm:identity}), universal Landauer-type bound
+(Theorem~\ref{thm:universal}), minimal-cell crossover and strict-regime $(2,8)$ uniqueness
+(Theorem~\ref{thm:phase}), and sharpness counterexamples (Proposition~\ref{prop:counterexamples})
+rest on the analytic proofs in Sections~\ref{sec:identity}--\ref{sec:sharpness}.
+Table~\ref{tab:verification} maps each check in the standalone Python~3 script
+\texttt{anc/verify.py} (standard library only, using explicit \texttt{RuntimeError} checks) to
+its exact permutation, exact-rational (\texttt{Fraction}), or floating-point scope. Notice that
+setting $R(c):=\prod_{c_i>0}(V_i/c_i)^{c_i}\in\mathbb{Q}_{\ge 1}$ converts
+$\Delta\Sobs(\pi;e_a)=(k_B/V_a)\ln R(n_{\cdot a})$ into exact rational comparisons across all
+$417{,}833$ columns for $N\le 18$ with zero floating-point rounding. Offline container replay
+runs via
+\begin{center}
+\small\texttt{docker run --rm --network=none --cap-drop=ALL --read-only -v "\$PWD":/workspace:ro -w /workspace python:3.12.7-slim python3 -B anc/verify.py}
+\end{center}
+and the source, verification script, and output log are archived at
+\href{https://doi.org/10.5281/zenodo.24958484}{doi:10.5281/\allowbreak zenodo.\allowbreak 24958484}
 and \url{https://github.com/tommac/quantized-second-law}.
-\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Claim-to-verification inventory separating analytic proofs from exact-rational and finite-enumeration checks in \texttt{anc/verify.py}.}\label{tab:verification}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{2.7cm}}
+\toprule
+Manuscript component & Evidence in \texttt{anc/verify.py} & Scope \\
+\midrule
+Theorem~\ref{thm:identity}(1) ($\mathcal{N}(n)$ \& $4(V_a!)^2$) & Exhaustive $S_N$ enumeration for $N\le 7$, incl.\ $V=(3,2,2)\mapsto 144$ witness & Proof + finite $S_N$ \\
+Theorem~\ref{thm:identity}(2)--(3) (KL \& wreath) & Analytic proof; floating-point KL check ($<10^{-12}$) across all $N\le 7$ matrices & Proof + regression \\
+Theorem~\ref{thm:universal} ($(k_B\ln 2)/V_a$) & Analytic proof; exact \texttt{Fraction} test $R(c)\in\{1\}\cup[2,\infty)$ on $417{,}833$ cols ($N\le 18$) & Proof + exact $\mathbb{Q}$ ($N\le 18$) \\
+Theorem~\ref{thm:phase}(1)--(2) (exact min) & Analytic proof; exact \texttt{Fraction} $\min R(c)$ across all $1{,}578$ partitions ($N\le 18$) & Proof + exact $\mathbb{Q}$ ($N\le 18$) \\
+Theorem~\ref{thm:phase}(3) ($V_{\min}^*$, $(2,8)$) & Analytic coprimality proof; symbolic $\mathbb{Q}[L][[u]]/(u^3)$ series + exact integer root ($V_a\le 1000$) & Proof + exact $\mathbb{Q}$/$\mathbb{Z}$ \\
+Prop.~\ref{prop:counterexamples} \& unitary rate & Exact $\mathbb{Q}$ on $(4,2,2)$, $(10,9,2)$, $(2,2,4)$; float checks on $2$-level $U_\theta$ \& mixed $p_\delta$ & Exact $\mathbb{Q}$ + spot check \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{thebibliography}{99}
 

@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper."
-title: "Quantized entropy production and a sharp coherent-to-transposition phase transition under reversible microscopic bijections"
-version: "1.0.0"
+title: "Minimum positive one-step observational entropy increase and a coherent-to-transposition crossover under reversible microscopic bijections"
+version: "2.0.0"
 repository-code: "https://github.com/tommac/quantized-second-law"
 license: CC-BY-4.0
 authors:
   - family-names: "Maciejewski"
     given-names: "Tom"
     orcid: "https://orcid.org/0009-0004-5702-5302"
-doi: "10.5281/zenodo.24907019"
+doi: "10.5281/zenodo.24958484"
 keywords:
   - "second law of thermodynamics"
   - "observational entropy"
@@ -16,14 +16,14 @@ keywords:
   - "reversible bijection"
   - "quantized entropy gap"
   - "integer transportation matrix"
-  - "phase transition"
+  - "regime crossover"
 preferred-citation:
   type: generic
-  title: "Quantized entropy production and a sharp coherent-to-transposition phase transition under reversible microscopic bijections"
+  title: "Minimum positive one-step observational entropy increase and a coherent-to-transposition crossover under reversible microscopic bijections"
   authors:
     - family-names: "Maciejewski"
       given-names: "Tom"
       orcid: "https://orcid.org/0009-0004-5702-5302"
   year: 2026
   notes: "Preprint"
-  doi: "10.5281/zenodo.24907019"
+  doi: "10.5281/zenodo.24958484"
