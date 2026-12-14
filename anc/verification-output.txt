@@ -1,7 +1,6 @@
 $ python3 anc/verify.py
-Runtime: Python 3.14.6 (macOS-26.7.3-arm64-arm-64bit-Mach-O)
-[PASS] 1. Bijection multiplicity (incl. V=(3,2,2)->144 witness), retrodictive KL (max_err=5.69e-16), and wreath group verified (N <= 7).
-[PASS] 2. Universal (k_B ln 2)/V_a quantum and exact gap formula verified in exact Q arithmetic (1578 partitions, 417833 columns).
+[PASS] 1. Full-matrix (144) vs. column (288) multiplicity, V=(2,2) inverse witness, KL identity (max_err=6.26e-16), and wreath/transposed rules verified (8511 matrices, N <= 7).
+[PASS] 2. Universal (k_B ln 2)/V_a gap, existence criterion (17 all-singleton cases), and exact minimal-cell formula verified in exact Q (1578 partitions, 417833 columns).
 [PASS] 3. Symbolic Q[L]-series critical-bath expansion, strict tie (2, 8), and tied V=(2,2,4) witness verified.
-[PASS] 4. Sharpness counterexamples, 2-level unitary rate (1.94e-07), and mixed-state gaplessness (1.69e-08) verified.
+[PASS] 4. Sharpness witnesses, 2-level unitary rate (1.94e-07), and mixed-state 27/16 quadratic convergence (err=1.43e-05 at delta=1e-5) verified.
 ALL CHECKS PASSED.
